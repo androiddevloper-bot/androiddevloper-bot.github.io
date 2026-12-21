@@ -336,8 +336,8 @@
     <header class="hero">
       <div class="badge-row">
         <span class="badge">NovaCORE</span>
-        <span class="badge">Policy v2.0</span>
-        <span class="badge">Effective November 20, 2026</span>
+        <span class="badge">Policy v2.2</span>
+        <span class="badge">Effective December 21, 2026</span>
       </div>
       <h1>Privacy Policy — MyFitnessTracker</h1>
       <p class="meta">
@@ -351,9 +351,11 @@
       <div class="glance-title">Privacy at a Glance</div>
       <ul class="glance-grid">
         <li>Your meals, water, weight, workout &amp; symptom logs stay stored locally on your device.</li>
+        <li>Drive Fatigue Alert processes front-camera frames and optional Wear OS watch BPM strictly in memory — zero video is recorded, saved, or uploaded.</li>
+        <li>AI Plate / Meal Scan sends a scaled photo to Google Gemini Vision (via Firebase AI Logic) only when you tap to capture; Barcode Scan &amp; Label OCR run on-device.</li>
         <li>Health Connect permissions are strictly opt-in, Limited Use compliant, and revocable anytime.</li>
         <li>NovaCORE Pro subscriptions are processed securely by Google Play — we never see card details.</li>
-        <li>We never sell, rent, or use your personal or health data for advertising.</li>
+        <li>We never sell, rent, or use your personal or health data for third-party advertising.</li>
       </ul>
     </div>
 
@@ -362,7 +364,7 @@
         id="policySearch"
         class="search-input"
         type="search"
-        placeholder="Filter policy (e.g. Health Connect, Billing, Delete, Firebase)..."
+        placeholder="Filter policy (e.g. Health Connect, Wear OS, Billing, Delete, Firebase)..."
         aria-label="Filter privacy policy sections"
       />
       <button type="button" class="btn" id="copyEmailBtn">Copy Support Email</button>
@@ -373,25 +375,25 @@
       <a href="#overview">1. Overview</a>
       <a href="#collected">2. Data Collected</a>
       <a href="#health-connect">3. Health Connect</a>
-      <a href="#wearables">4. Wearables</a>
+      <a href="#wearables">4. Wear OS &amp; Wearables</a>
       <a href="#permissions">5. Permissions</a>
       <a href="#billing">6. Play Billing</a>
-      <a href="#firebase">7. Auth &amp; Sharing</a>
+      <a href="#firebase">7. Auth, Analytics &amp; Sharing</a>
       <a href="#retention">8. Retention &amp; Deletion</a>
       <a href="#rights">9. Your Rights</a>
       <a href="#children">10. Children</a>
-      <a href="#medical">11. Medical Disclaimer</a>
+      <a href="#medical">11. Medical &amp; Safety Disclaimer</a>
       <a href="#contact">12. Contact</a>
     </nav>
 
     <div id="emptyState" class="empty-state">
-      No matching sections found. Try searching <strong>Health Connect</strong>, <strong>Billing</strong>, <strong>Delete</strong>, or clear the search box.
+      No matching sections found. Try searching <strong>Health Connect</strong>, <strong>Wear OS</strong>, <strong>Billing</strong>, <strong>Delete</strong>, or clear the search box.
     </div>
 
     <section id="overview" class="policy-section">
       <h2>1. Overview &amp; Local-First Architecture</h2>
-      <p>MyFitnessTracker ("the App", package <code>com.novacore.myfitnesstracker</code>), developed by <strong>NovaCORE</strong>, is a personal nutrition, fitness, symptom-correlation, and wearable telemetry tracker built on a local-first privacy architecture.</p>
-      <p>Your daily food diaries, water intake, weight history, exercise workouts, and symptom micro-logs are stored locally on your Android device in an SQLite Room database and Jetpack DataStore preferences, protected by Android's private app sandbox and your device's hardware encryption.</p>
+      <p>MyFitnessTracker ("the App", package <code>com.novacore.myfitnesstracker</code>), developed by <strong>NovaCORE</strong>, is a personal nutrition, fitness, symptom-correlation, and wearable telemetry tracker built on a local-first privacy architecture across Android phones and our optional Wear OS companion Watch app.</p>
+      <p>Your daily food diaries, water intake, weight history, exercise workouts, fasting sessions, and symptom micro-logs are stored locally on your Android device in an SQLite Room database and Jetpack DataStore preferences, protected by Android's private app sandbox and your device's hardware encryption.</p>
     </section>
 
     <section id="collected" class="policy-section">
@@ -399,7 +401,7 @@
       <p>When using the App, you may choose to enter or configure:</p>
       <ul>
         <li><strong>Profile &amp; Goals:</strong> Display name, daily nutrition/activity goals, optional profile avatar, and measurement unit preferences.</li>
-        <li><strong>Wellness &amp; Nutrition Logs:</strong> Meals, barcode/AI food scans, water intake, weight entries, workouts, blood glucose logs, and symptom records.</li>
+        <li><strong>Wellness &amp; Nutrition Logs:</strong> Meals, barcode/AI food scans, water intake, weight entries, workouts, intermittent fasting logs, blood glucose logs, and symptom records.</li>
         <li><strong>Account Credentials (Optional):</strong> If you sign in, your email address and display profile are handled via Google Firebase Authentication. Your password is never visible to or stored by NovaCORE.</li>
       </ul>
     </section>
@@ -420,21 +422,23 @@
     </section>
 
     <section id="wearables" class="policy-section">
-      <h2>4. Third-Party Fitness &amp; Wearable Integrations (OAuth 2.0)</h2>
-      <p>You may optionally link external fitness platforms—such as Garmin Connect, Withings Scale, Oura, Whoop, or MapMyFitness—via OAuth 2.0 deep linking (<code>myfitnesstracker://oauth</code>).</p>
-      <p>Authorization tokens are exchanged over HTTPS and stored locally using hardware-backed AES-256 GCM encryption via Android Keystore (<code>EncryptedTokenStorage</code>). Disconnecting any integration in <strong>Connected Devices</strong> immediately removes its stored access tokens from your device.</p>
+      <h2>4. Wear OS Companion &amp; Third-Party Integrations (OAuth 2.0)</h2>
+      <p><strong>Wear OS Watch Companion (Optional):</strong> When you start <strong>Drive Fatigue Alert</strong> with our companion Wear OS app installed, real-time heart-rate (BPM) packets stream directly from your watch to your paired phone over the local Wearable Data Layer (Bluetooth) strictly in memory during the active session. Watch BPM readings are not uploaded or sold.</p>
+      <p><strong>Third-Party Fitness Platforms:</strong> You may optionally link external fitness platforms—such as Garmin Connect, Withings Scale, Oura, Whoop, or MapMyFitness—via OAuth 2.0 deep linking (<code>myfitnesstracker://oauth</code>). Authorization tokens are exchanged over HTTPS and stored locally using hardware-backed AES-256 GCM encryption via Android Keystore (<code>EncryptedTokenStorage</code>). Disconnecting any integration in <strong>Connected Devices</strong> immediately removes its stored access tokens from your device.</p>
     </section>
 
     <section id="permissions" class="policy-section">
       <h2>5. Device Permissions &amp; Feature Usage</h2>
-      <p>MyFitnessTracker requests Android permissions only to support features you actively enable:</p>
+      <p>MyFitnessTracker requests Android and Wear OS permissions only to support features you actively enable:</p>
       <ul>
-        <li><strong>Camera (<code>CAMERA</code>):</strong> Used strictly for scanning packaged food barcodes and capturing meal photos in the Meal Scanner.</li>
+        <li><strong>Camera (<code>CAMERA</code>):</strong> Optional, used for barcode scanning, on-device Nutrition Label OCR, on-demand AI Plate / Meal Scan photos (a single scaled photo up to 768px is sent over HTTPS to Google Firebase AI Logic / Gemini Vision only when you tap to capture), and on-device eye/head-nod tracking in <strong>Drive Fatigue Alert</strong> (camera frames stay strictly in RAM and are never recorded, saved, or uploaded).</li>
+        <li><strong>Body Sensors &amp; Foreground Health Service (<code>BODY_SENSORS</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_HEALTH</code> — Wear OS Watch app):</strong> Optional, used solely while you actively stream live heart rate from the companion watch to your paired phone during Drive Fatigue Alert.</li>
         <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Used strictly when you tap Voice Log to transcribe spoken meal entries.</li>
-        <li><strong>Notifications &amp; Alarms (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>WAKE_LOCK</code>):</strong> Used to deliver configured meal, hydration, inactivity, and report reminders and reschedule them after device restarts.</li>
-        <li><strong>Vibration (<code>VIBRATE</code>):</strong> Optional tactile haptic feedback when enabled in settings.</li>
+        <li><strong>Notifications &amp; Alarms (<code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>WAKE_LOCK</code>):</strong> Used to deliver configured meal, hydration, inactivity, and report reminders, keep the Drive Fatigue Alert monitor screen active while running, and reschedule reminders after device restarts.</li>
+        <li><strong>Vibration &amp; Alarm Audio (<code>VIBRATE</code>):</strong> Optional tactile haptic feedback and safety alert sound/vibration when drowsiness is detected in Drive Fatigue Alert.</li>
         <li><strong>Local Media &amp; FileProvider:</strong> Selected profile avatars stay in app-private storage (<code>filesDir/avatars</code>). Exported clinical PDFs or CSV/JSON files are shared only when you explicitly initiate a share action via Android <code>FileProvider</code>.</li>
       </ul>
+      <p>You can withdraw any device permission at any time in Android System Settings; only the associated feature will stop working.</p>
     </section>
 
     <section id="billing" class="policy-section">
@@ -442,18 +446,18 @@
       <p>Optional <strong>NovaCORE Pro</strong> subscriptions (including Monthly and Annual plans and any eligible introductory free trials) are processed exclusively through Google Play Billing (<code>com.android.vending.BILLING</code>).</p>
       <ul>
         <li>NovaCORE never collects, sees, or stores your credit card numbers, bank account details, or billing address.</li>
-        <li>Google Play shares only non-sensitive purchase tokens, product IDs, and subscription entitlement status so the App can unlock Pro features and support <strong>Restore Purchases</strong>.</li>
+        <li>Google Play shares only non-sensitive purchase tokens, product IDs, and subscription entitlement status so the App can unlock Pro features (such as AI Meal &amp; Label Scanner and Wear OS Watch Live BPM alerts) and support <strong>Restore Purchases</strong>.</li>
         <li>Your membership tier (<code>FREE TIER</code> or <code>PRO MEMBER</code>) is cached locally via Jetpack DataStore for fast offline verification and refreshed automatically from Google Play.</li>
       </ul>
     </section>
 
     <section id="firebase" class="policy-section">
-      <h2>7. Account Authentication &amp; Service Providers</h2>
-      <p>We do not sell personal data. Limited technical or request data is processed only by infrastructure providers required to deliver features you choose to use:</p>
+      <h2>7. Account Authentication, Analytics &amp; Service Providers</h2>
+      <p>We do not sell personal or health data. Limited technical or request data is processed only by essential infrastructure providers required to operate features you choose to use:</p>
       <ul>
-        <li><strong>Google Firebase:</strong> Handles optional Email/Password or Google Sign-In authentication (storing display name, email address, and account UID) and diagnostic/crash telemetry (app version, device model, and crash traces) to keep the App stable.</li>
+        <li><strong>Google Firebase:</strong> Handles optional Email/Password or Google Sign-In authentication (storing display name, email address, and account UID), <strong>App Check</strong> attestation, <strong>Firebase Analytics</strong> for app usage metrics (including the Android Advertising ID when enabled by Google Play Services / Firebase Analytics for <strong>app analytics only — never third-party advertising</strong>), <strong>Firebase AI Logic / Gemini Developer API</strong> for on-demand AI Meal Scan analysis (not stored on NovaCORE servers), and diagnostic/crash telemetry (app version, device model, and crash traces).</li>
         <li><strong>Google Play Billing:</strong> Processes subscription checkout, renewal verification, and purchase restoration.</li>
-        <li><strong>Nutrition / AI Lookup Services:</strong> When you look up a barcode or use AI food analysis, the food query, barcode, or meal image is transmitted over encrypted HTTPS solely to return nutritional estimates.</li>
+        <li><strong>Food &amp; Barcode Lookup Services:</strong> When you search foods or scan packaged barcodes, the food query or barcode identifier is transmitted over encrypted HTTPS solely to return nutritional facts.</li>
         <li><strong>Linked Wearables:</strong> External platforms you explicitly authorize on Connected Devices.</li>
       </ul>
     </section>
@@ -467,6 +471,7 @@
         <li><strong>Reset Local Data:</strong> Signing out keeps local logs for when you sign back in with the same account. Use <strong>Settings &amp; More &rarr; Reset All Data</strong> or uninstall the App to permanently erase all locally stored databases, avatars, and wearable tokens.</li>
         <li><strong>Delete Account (In-App):</strong> Go to <strong>Settings &amp; More &rarr; Privacy, Security &amp; Data &rarr; Delete Account</strong> to permanently delete your Firebase Authentication account (email, display name, and UID) and immediately wipe all local device data.</li>
         <li><strong>Delete Account (Web / Email):</strong> If you have uninstalled the App, visit our <a href="https://androiddevloper-bot.github.io/myfitnesstracker/delete-account.html">Account Deletion page</a> or email <a href="mailto:devlopersupport@gmail.com">devlopersupport@gmail.com</a> from your registered email address with the subject <em>"Delete MyFitnessTracker Account"</em>. Verified requests are processed within <strong>7 days</strong>.</li>
+        <li><strong>Subscriptions:</strong> Deleting your account or uninstalling the App does not automatically cancel active Google Play subscriptions — cancel anytime in <strong>Google Play Store &rarr; Subscriptions</strong>.</li>
         <li><strong>Revoke Health Connect:</strong> Modify or revoke permissions anytime in Android System Settings &rarr; Security &amp; Privacy &rarr; Health Connect.</li>
       </ul>
     </section>
@@ -482,8 +487,9 @@
     </section>
 
     <section id="medical" class="policy-section">
-      <h2>11. Medical &amp; Clinical Disclaimer</h2>
+      <h2>11. Medical &amp; Driving-Safety Disclaimer</h2>
       <p>MyFitnessTracker is designed solely for personal fitness, nutrition, wellness tracking, and informational summaries. It is not a medical device and does not diagnose, treat, cure, or prevent any disease or health condition. Always consult a qualified healthcare professional before making dietary, exercise, or medical decisions.</p>
+      <p><strong>Drive Fatigue Alert</strong> (including optional Wear OS watch BPM monitoring) is an assistive wellness aid only and is not a certified automotive, medical, or life-safety system. Standard front cameras require ambient light and cannot monitor eyes in pitch darkness or behind dark sunglasses. Never rely on any app to stay awake — always pull over safely if you feel tired.</p>
     </section>
 
     <section id="contact" class="policy-section">
@@ -493,7 +499,7 @@
     </section>
 
     <footer>
-      &copy; 2026 NovaCORE · MyFitnessTracker (<code>com.novacore.myfitnesstracker</code>) · Policy v2.0
+      &copy; 2026 NovaCORE · MyFitnessTracker (<code>com.novacore.myfitnesstracker</code>) · Policy v2.2
     </footer>
   </main>
 
